@@ -1,0 +1,210 @@
+import React, { useState } from 'react';
+import { ChevronLeft, ChevronRight, Plus, X } from 'lucide-react';
+
+function Clients() {
+const [clients, setClients] = useState([
+{ id: 1, name: 'Microsoft', logo: 'https://img.logo.dev/microsoft.com?token=pk_X-1ZO13OSgeOdV7hf6GKkQ' },
+{ id: 2, name: 'Google', logo: 'https://img.logo.dev/google.com?token=pk_X-1ZO13OSgeOdV7hf6GKkQ' },
+{ id: 3, name: 'Apple', logo: 'https://img.logo.dev/apple.com?token=pk_X-1ZO13OSgeOdV7hf6GKkQ' },
+{ id: 4, name: 'Amazon', logo: 'https://img.logo.dev/amazon.com?token=pk_X-1ZO13OSgeOdV7hf6GKkQ' },
+{ id: 5, name: 'Netflix', logo: 'https://img.logo.dev/netflix.com?token=pk_X-1ZO13OSgeOdV7hf6GKkQ' },
+{ id: 6, name: 'Tesla', logo: 'https://img.logo.dev/tesla.com?token=pk_X-1ZO13OSgeOdV7hf6GKkQ' },
+{ id: 7, name: 'Meta', logo: 'https://img.logo.dev/meta.com?token=pk_X-1ZO13OSgeOdV7hf6GKkQ' },
+{ id: 8, name: 'Spotify', logo: 'https://img.logo.dev/spotify.com?token=pk_X-1ZO13OSgeOdV7hf6GKkQ' }
+]);
+
+const [isAddingClient, setIsAddingClient] = useState(false);
+const [newClient, setNewClient] = useState({ name: '', logo: '' });
+
+const addClient = () => {
+if (newClient.name && newClient.logo) {
+const newId = Math.max(...clients.map(c => c.id)) + 1;
+setClients([...clients, { ...newClient, id: newId }]);
+setNewClient({ name: '', logo: '' });
+setIsAddingClient(false);
+}
+};
+
+const removeClient = (id: number) => {
+setClients(clients.filter(client => client.id !== id));
+};
+
+// Duplicate clients for seamless infinite scroll
+const extendedClients = [...clients, ...clients, ...clients];
+
+return (
+<section className="py-12 md:py-20 bg-gray-50">
+  <div className="max-w-6xl mx-auto px-4 sm:px-6">
+
+    {/* Header */}
+    <div className="text-center mb-12">
+      <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        Trusted by <span className="text-blue-600">Leading Companies</span>
+      </h2>
+      <p className="text-gray-600 text-base md:text-lg max-w-2xl mx-auto">
+        Join thousands of companies worldwide that trust our solutions
+      </p>
+    </div>
+
+    {/* Main Slider */}
+    <div className="relative overflow-hidden bg-white rounded-lg shadow-sm border border-gray-200 mb-12">
+      <div className="px-6 py-8">
+        <div className="slider-container overflow-hidden">
+          <div className="slider-track flex animate-slide">
+            {extendedClients.map((client, index) => (
+            <div key={`${client.id}-${Math.floor(index / clients.length)}`} className="slide flex-shrink-0 px-4">
+              <div
+                className="client-card group relative bg-white border border-gray-100 rounded-lg p-6 hover:shadow-md transition-all duration-300 hover:border-blue-200">
+                {/* Remove button - only show on original items, not duplicates */}
+                {index < clients.length && ( <button onClick={()=> removeClient(client.id)}
+                  className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-5 h-5 flex items-center
+                  justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-xs
+                  hover:bg-red-600"
+                  >
+                  <X size={10} />
+                  </button>
+                  )}
+
+                  <div className="flex flex-col items-center">
+                    <div className="w-20 h-12 sm:w-24 sm:h-14 md:w-28 md:h-16 flex items-center justify-center mb-3">
+                      <img src={client.logo} alt={client.name}
+                        className="max-w-full max-h-full object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-300"
+                        onError={(e)=> {
+                      (e.target as HTMLImageElement).src =
+                      `https://dummyimage.com/120x60/f3f4f6/374151&text=${client.name}`;
+                      }}
+                      />
+                    </div>
+                    <span className="text-xs sm:text-sm text-gray-500 font-medium text-center">{client.name}</span>
+                  </div>
+              </div>
+            </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Add Client Section */}
+    <div className="text-center">
+      {!isAddingClient ? (
+      <button onClick={()=> setIsAddingClient(true)}
+        className="inline-flex items-center gap-2 bg-blue-600 text-white px-4 py-2 md:px-6 md:py-3 rounded-lg
+        hover:bg-blue-700 transition-colors duration-200 text-sm md:text-base font-medium shadow-sm"
+        >
+        <Plus size={18} />
+        Add New Client
+      </button>
+      ) : (
+      <div className="bg-white rounded-lg shadow-sm border border-gray-200 p-6 max-w-md mx-auto">
+        <h3 className="text-lg font-semibold mb-4 text-gray-900">Add New Client</h3>
+        <div className="space-y-3">
+          <input type="text" placeholder="Company Name" value={newClient.name} onChange={(e)=> setNewClient({
+          ...newClient, name: e.target.value })}
+          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-blue-500
+          focus:border-blue-500 outline-none text-sm"
+          />
+          <input type="url" placeholder="Logo URL" value={newClient.logo} onChange={(e)=> setNewClient({ ...newClient,
+          logo: e.target.value })}
+          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:ring-1 focus:ring-blue-500
+          focus:border-blue-500 outline-none text-sm"
+          />
+          <div className="flex gap-2 justify-center pt-2">
+            <button onClick={addClient}
+              className="bg-green-600 text-white px-4 py-2 rounded-md hover:bg-green-700 transition-colors duration-200 text-sm font-medium">
+              Add
+            </button>
+            <button onClick={()=> {
+              setIsAddingClient(false);
+              setNewClient({ name: '', logo: '' });
+              }}
+              className="bg-gray-500 text-white px-4 py-2 rounded-md hover:bg-gray-600 transition-colors duration-200
+              text-sm font-medium"
+              >
+              Cancel
+            </button>
+          </div>
+        </div>
+      </div>
+      )}
+    </div>
+  </div>
+
+  <style jsx>
+    {
+      ` .slider-container {
+        mask-image: linear-gradient(to right,
+            transparent,
+            black 5%,
+            black 95%,
+            transparent);
+        -webkit-mask-image: linear-gradient(to right,
+            transparent,
+            black 5%,
+            black 95%,
+            transparent);
+      }
+
+      .slider-track {
+        width: calc(300% + 2rem);
+      }
+
+      .slide {
+        width: calc(100% / 24);
+        /* 8 clients * 3 repetitions = 24 total slides */
+      }
+
+      @media (max-width: 640px) {
+        .slide {
+          width: calc(100% / 12);
+          /* Show 2 at a time on mobile */
+        }
+      }
+
+      @media (min-width: 641px) and (max-width: 768px) {
+        .slide {
+          width: calc(100% / 15);
+          /* Show 3 at a time on tablet */
+        }
+      }
+
+      @media (min-width: 769px) and (max-width: 1024px) {
+        .slide {
+          width: calc(100% / 18);
+          /* Show 4 at a time on small desktop */
+        }
+      }
+
+      @media (min-width: 1025px) {
+        .slide {
+          width: calc(100% / 24);
+          /* Show 6 at a time on large desktop */
+        }
+      }
+
+      @keyframes slide {
+        0% {
+          transform: translateX(0);
+        }
+
+        100% {
+          transform: translateX(-33.333%);
+        }
+      }
+
+      .animate-slide {
+        animation: slide 25s linear infinite;
+      }
+
+      .slider-container:hover .animate-slide {
+        animation-play-state: paused;
+      }
+
+      `
+    }
+  </style>
+</section>
+);
+}
+
+export default Clients;
