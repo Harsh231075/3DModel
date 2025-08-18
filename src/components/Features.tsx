@@ -18,19 +18,19 @@ const features = [
     id: 1,
     icon: Truck,
     title: "Fast Shipping",
-    description: "Parts shipped as fast as tomorrow with our express delivery network worldwide."
+    description: "Parts shipped as fast as tomorrow with our express delivery network."
   },
   {
     id: 2,
     icon: Target,
     title: "High Precision",
-    description: "Tolerances down to ±0.001\" with state-of-the-art CNC machining technology."
+    description: "Tolerances down to ±0.001\" with state-of-the-art CNC machining."
   },
   {
     id: 3,
     icon: Shield,
     title: "Quality Control",
-    description: "ISO 9001 certified processes ensure every part meets strict quality standards."
+    description: "ISO 9001 certified processes ensure every part meets strict quality."
   },
   {
     id: 4,
@@ -42,7 +42,7 @@ const features = [
     id: 5,
     icon: Clock,
     title: "Quick Turnaround",
-    description: "From prototype to production in record time with our streamlined workflow."
+    description: "From prototype to production in record time with our streamlined."
   },
   {
     id: 6,
@@ -71,19 +71,19 @@ function FeatureCard({ icon: Icon, title, description }: {
   description: string
 }) {
   return (
-    <div className="flex-shrink-0 w-80 bg-white rounded-xl shadow-lg p-6 hover:scale-105 hover:shadow-xl transition-all duration-300 border border-gray-100">
+    <div className="flex-shrink-0 w-64 md:w-80 bg-white rounded-lg md:rounded-xl shadow-md md:shadow-lg p-4 md:p-6 hover:scale-105 hover:shadow-xl transition-all duration-300 border border-gray-100">
       {/* Icon */}
-      <div className="w-16 h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mb-4">
-        <Icon width={32} height={32} className="text-white" />
+      <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mb-3 md:mb-4">
+        <Icon width={20} height={20} className="md:w-8 md:h-8 text-white" />
       </div>
 
       {/* Title */}
-      <h3 className="text-xl font-bold text-gray-800 mb-3">
+      <h3 className="text-lg md:text-xl font-bold text-gray-800 mb-2 md:mb-3">
         {title}
       </h3>
 
       {/* Description */}
-      <p className="text-gray-600 leading-relaxed">
+      <p className="text-sm md:text-base text-gray-600 leading-relaxed">
         {description}
       </p>
     </div>
@@ -98,57 +98,42 @@ function Features() {
     const scrollContainer = scrollRef.current
     if (!scrollContainer) return
 
-    let scrollDirection = 1 // 1 for right, -1 for left
-    let isScrolling = true
+    let scrollPosition = 0
+    const scrollSpeed = 1
+    // const cardWidth = window.innerWidth >= 768 ? 320 + 24 : 256 + 16 // card width + gap
 
-    const smoothScroll = () => {
-      if (!isScrolling || !scrollContainer) return
+    const autoScroll = () => {
+      if (!scrollContainer) return
 
-      const maxScroll = scrollContainer.scrollWidth - scrollContainer.clientWidth
+      scrollPosition += scrollSpeed
 
-      // Auto scroll smoothly
-      scrollContainer.scrollLeft += scrollDirection * 1 // 1px per frame for smooth scroll
-
-      // Change direction when reaching ends
-      if (scrollContainer.scrollLeft >= maxScroll) {
-        scrollDirection = -1
-      } else if (scrollContainer.scrollLeft <= 0) {
-        scrollDirection = 1
+      // Reset position when we've scrolled through all cards
+      if (scrollPosition >= scrollContainer.scrollWidth - scrollContainer.clientWidth) {
+        scrollPosition = 0
       }
+
+      scrollContainer.scrollTo({
+        left: scrollPosition,
+        behavior: 'auto'
+      })
     }
 
     // Start auto-scrolling
-    const intervalId = setInterval(smoothScroll, 16) // ~60fps for smooth animation
-
-    // Pause on hover
-    const handleMouseEnter = () => {
-      isScrolling = false
-    }
-
-    const handleMouseLeave = () => {
-      isScrolling = true
-    }
-
-    scrollContainer.addEventListener('mouseenter', handleMouseEnter)
-    scrollContainer.addEventListener('mouseleave', handleMouseLeave)
+    const intervalId = setInterval(autoScroll, 30)
 
     return () => {
       clearInterval(intervalId)
-      if (scrollContainer) {
-        scrollContainer.removeEventListener('mouseenter', handleMouseEnter)
-        scrollContainer.removeEventListener('mouseleave', handleMouseLeave)
-      }
     }
   }, [])
   return (
-    <section className="py-16 bg-gray-50">
+    <section className="py-8 md:py-16 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4">
         {/* Section Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+        <div className="text-center mb-8 md:mb-12">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-800 mb-2 md:mb-4">
             Our Services
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-sm md:text-lg text-gray-600 max-w-2xl mx-auto">
             Comprehensive manufacturing solutions designed to meet your precision requirements
           </p>
         </div>
@@ -158,7 +143,7 @@ function Features() {
           {/* Scrollable Cards Container */}
           <div
             ref={scrollRef}
-            className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 scrollbar-hide"
+            className="flex gap-4 md:gap-6 overflow-x-hidden pb-4 scrollbar-hide"
           >
             {features.map((feature) => (
               <div key={feature.id} className="snap-start">
@@ -171,8 +156,15 @@ function Features() {
             ))}
           </div>
 
-          {/* Scroll Indicators (optional dots) */}
-          <div className="flex justify-center mt-6 space-x-2">
+          {/* Mobile Scroll Hint */}
+          <div className="block md:hidden text-center mt-4">
+            <p className="text-xs text-gray-500">
+              Swipe to see more services →
+            </p>
+          </div>
+
+          {/* Desktop Scroll Indicators */}
+          <div className="hidden md:flex justify-center mt-6 space-x-2">
             {Array.from({ length: Math.ceil(features.length / 3) }).map((_, index) => (
               <div
                 key={index}
@@ -180,13 +172,6 @@ function Features() {
               />
             ))}
           </div>
-        </div>
-
-        {/* Mobile/Tablet Instructions */}
-        <div className="text-center mt-8">
-          <p className="text-sm text-gray-500">
-            Scroll horizontally to view all services →
-          </p>
         </div>
       </div>
 

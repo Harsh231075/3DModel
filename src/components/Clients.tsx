@@ -1,178 +1,138 @@
 import React, { useState } from 'react';
-import { ChevronLeft, ChevronRight, Plus, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import Image from 'next/image';
 
 function Clients() {
-  const [clients, setClients] = useState([
-    { id: 1, name: 'Client 1', logo: 'https://dummyimage.com/140x60/000/fff&text=Client+1' },
-    { id: 2, name: 'Client 2', logo: 'https://dummyimage.com/140x60/000/fff&text=Client+2' },
-    { id: 3, name: 'Client 3', logo: 'https://dummyimage.com/140x60/000/fff&text=Client+3' },
-    { id: 4, name: 'Client 4', logo: 'https://dummyimage.com/140x60/000/fff&text=Client+4' },
-    { id: 5, name: 'Client 5', logo: 'https://dummyimage.com/140x60/000/fff&text=Client+5' },
-    { id: 6, name: 'Client 6', logo: 'https://dummyimage.com/140x60/000/fff&text=Client+6' },
-    { id: 7, name: 'Client 7', logo: 'https://dummyimage.com/140x60/000/fff&text=Client+7' },
-    { id: 8, name: 'Client 8', logo: 'https://dummyimage.com/140x60/000/fff&text=Client+8' }
-  ]);
+  const clients = [
+    { id: 1, name: 'Client 1', logo: '/photo/img1.webp' },
+    { id: 2, name: 'Client 2', logo: '/photo/img2.avif' },
+    { id: 3, name: 'Client 3', logo: '/photo/img3.jpg' },
+    { id: 4, name: 'Client 4', logo: '/photo/img4.webp' },
+    { id: 5, name: 'Client 5', logo: '/photo/img5.avif' },
+    { id: 6, name: 'Client 6', logo: '/photo/img6.jpg' },
+    { id: 7, name: 'Client 7', logo: '/photo/img7.webp' },
+    { id: 8, name: 'Client 8', logo: '/photo/img8.avif' }
+  ];
 
-  const [isAddingClient, setIsAddingClient] = useState(false);
-  const [newClient, setNewClient] = useState({ name: '', logo: '' });
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const addClient = () => {
-    if (newClient.name && newClient.logo) {
-      const newId = Math.max(...clients.map(c => c.id)) + 1;
-      setClients([...clients, { ...newClient, id: newId }]);
-      setNewClient({ name: '', logo: '' });
-      setIsAddingClient(false);
-    }
-  };
-
-  const removeClient = (id: number) => {
-    setClients(clients.filter(client => client.id !== id));
-  };
-
   const nextSlide = () => {
-    setCurrentIndex((prev) => (prev + 1) % Math.max(1, clients.length - 3));
+    setCurrentIndex((prev) => (prev + 1) % clients.length);
   };
 
   const prevSlide = () => {
-    setCurrentIndex((prev) => (prev - 1 + Math.max(1, clients.length - 3)) % Math.max(1, clients.length - 3));
+    setCurrentIndex((prev) => (prev - 1 + clients.length) % clients.length);
   };
 
   // Duplicate clients for infinite scroll effect
   const duplicatedClients = [...clients, ...clients, ...clients];
 
   return (
-    <section className="py-16 bg-gradient-to-br from-gray-50 to-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
+    <section className="py-8 md:py-16 bg-gradient-to-br from-gray-50 to-white overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 md:px-6">
         {/* Heading */}
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+        <div className="text-center mb-8 md:mb-12">
+          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-2 md:mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
             Trusted by <span className="text-gray-800">Leading Companies</span>
           </h2>
-          <p className="text-gray-600 text-lg">Join thousands of companies that trust our services</p>
+          <p className="text-gray-600 text-sm md:text-lg">Join thousands of companies that trust our services</p>
         </div>
 
-        {/* Manual Slider with Controls */}
-        <div className="relative mb-16">
-          <div className="overflow-hidden rounded-2xl bg-white shadow-lg p-8">
-            <div
-              className="flex transition-transform duration-500 ease-in-out gap-8"
-              style={{ transform: `translateX(-${currentIndex * 25}%)` }}
-            >
-              {clients.map((client) => (
-                <div
-                  key={client.id}
-                  className="flex-shrink-0 w-1/4 group"
-                >
-                  <div className="bg-gray-50 rounded-xl p-6 hover:bg-white hover:shadow-lg transition-all duration-300 border-2 border-transparent hover:border-blue-200 relative">
-                    <button
-                      onClick={() => removeClient(client.id)}
-                      className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 hover:bg-red-600"
-                    >
-                      <X size={12} />
-                    </button>
-                    <img
-                      src={client.logo}
-                      alt={client.name}
-                      className="w-full h-16 object-contain mx-auto opacity-70 group-hover:opacity-100 transition-opacity duration-300"
-                    />
-                    <p className="text-center text-sm text-gray-600 mt-3 font-medium">{client.name}</p>
-                  </div>
+        {/* Mobile Single Image Slider */}
+        <div className="block md:hidden relative mb-8">
+          <div className="overflow-hidden rounded-2xl bg-white shadow-lg p-6">
+            <div className="flex justify-center">
+              <div className="w-full max-w-xs">
+                <div className="bg-gray-50 rounded-xl p-6 border-2 border-gray-100">
+                  <Image
+                    width={100}
+                    height={100}
+                    src={clients[currentIndex].logo}
+                    alt={clients[currentIndex].name}
+                    className="w-full h-16 object-contain mx-auto"
+                  />
+                  <p className="text-center text-sm text-gray-600 mt-3 font-medium">
+                    {clients[currentIndex].name}
+                  </p>
                 </div>
-              ))}
+              </div>
             </div>
           </div>
 
-          {/* Navigation Buttons */}
-          {clients.length > 4 && (
-            <>
+          {/* Mobile Navigation Buttons */}
+          <button
+            onClick={prevSlide}
+            className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white shadow-lg rounded-full p-2 hover:bg-blue-50 transition-colors duration-200 border border-gray-200"
+          >
+            <ChevronLeft className="text-blue-600" size={16} />
+          </button>
+          <button
+            onClick={nextSlide}
+            className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white shadow-lg rounded-full p-2 hover:bg-blue-50 transition-colors duration-200 border border-gray-200"
+          >
+            <ChevronRight className="text-blue-600" size={16} />
+          </button>
+
+          {/* Mobile Dots Indicator */}
+          <div className="flex justify-center mt-4 space-x-2">
+            {clients.map((_, index) => (
               <button
-                onClick={prevSlide}
-                className="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white shadow-lg rounded-full p-3 hover:bg-blue-50 transition-colors duration-200 border border-gray-200"
-              >
-                <ChevronLeft className="text-blue-600" size={20} />
-              </button>
-              <button
-                onClick={nextSlide}
-                className="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white shadow-lg rounded-full p-3 hover:bg-blue-50 transition-colors duration-200 border border-gray-200"
-              >
-                <ChevronRight className="text-blue-600" size={20} />
-              </button>
-            </>
-          )}
+                key={index}
+                onClick={() => setCurrentIndex(index)}
+                className={`w-2 h-2 rounded-full transition-colors duration-200 ${index === currentIndex ? 'bg-blue-600' : 'bg-gray-300'
+                  }`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop Grid View */}
+        <div className="hidden md:block mb-8 md:mb-16">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+            {clients.map((client) => (
+              <div key={client.id} className="group">
+                <div className="bg-white rounded-xl p-4 md:p-6 hover:shadow-lg transition-all duration-300 border-2 border-gray-100 hover:border-blue-200">
+                  <Image
+                    width={100}
+                    height={100}
+                    src={client.logo}
+                    alt={client.name}
+                    className="w-full h-12 md:h-16 object-contain mx-auto opacity-70 group-hover:opacity-100 transition-opacity duration-300"
+                  />
+                  <p className="text-center text-xs md:text-sm text-gray-600 mt-2 md:mt-3 font-medium">
+                    {client.name}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Infinite Auto-Scroll Animation */}
-        <div className="relative mb-12">
-          <h3 className="text-xl font-semibold text-center mb-6 text-gray-700">Continuous Partnership</h3>
+        <div className="relative">
+          <h3 className="text-lg md:text-xl font-semibold text-center mb-4 md:mb-6 text-gray-700">
+            Continuous Partnership
+          </h3>
           <div className="overflow-hidden">
             <div className="flex animate-scroll">
               {duplicatedClients.map((client, index) => (
                 <div
                   key={`${client.id}-${index}`}
-                  className="flex-shrink-0 mx-8"
+                  className="flex-shrink-0 mx-4 md:mx-8"
                 >
-                  <div className="bg-white rounded-lg p-4 shadow-md hover:shadow-lg transition-shadow duration-300 border border-gray-100">
-                    <img
+                  <div className="bg-white rounded-lg p-3 md:p-4 shadow-md hover:shadow-lg transition-shadow duration-300 border border-gray-100">
+                    <Image
+                      width={100}
+                      height={100}
                       src={client.logo}
                       alt={client.name}
-                      className="w-32 h-12 object-contain opacity-60 hover:opacity-90 transition-opacity duration-300"
+                      className="w-20 md:w-32 h-8 md:h-12 object-contain opacity-60 hover:opacity-90 transition-opacity duration-300"
                     />
                   </div>
                 </div>
               ))}
             </div>
           </div>
-        </div>
-
-        {/* Add New Client Section */}
-        <div className="text-center">
-          {!isAddingClient ? (
-            <button
-              onClick={() => setIsAddingClient(true)}
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-3 rounded-full hover:from-blue-700 hover:to-purple-700 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105"
-            >
-              <Plus size={20} />
-              Add New Client
-            </button>
-          ) : (
-            <div className="bg-white rounded-2xl p-6 shadow-lg border border-gray-200 max-w-md mx-auto">
-              <h3 className="text-lg font-semibold mb-4 text-gray-800">Add New Client</h3>
-              <div className="space-y-4">
-                <input
-                  type="text"
-                  placeholder="Client Name"
-                  value={newClient.name}
-                  onChange={(e) => setNewClient({ ...newClient, name: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200"
-                />
-                <input
-                  type="url"
-                  placeholder="Logo URL"
-                  value={newClient.logo}
-                  onChange={(e) => setNewClient({ ...newClient, logo: e.target.value })}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all duration-200"
-                />
-                <div className="flex gap-3 justify-center">
-                  <button
-                    onClick={addClient}
-                    className="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors duration-200"
-                  >
-                    Add Client
-                  </button>
-                  <button
-                    onClick={() => {
-                      setIsAddingClient(false);
-                      setNewClient({ name: '', logo: '' });
-                    }}
-                    className="bg-gray-600 text-white px-4 py-2 rounded-lg hover:bg-gray-700 transition-colors duration-200"
-                  >
-                    Cancel
-                  </button>
-                </div>
-              </div>
-            </div>
-          )}
         </div>
       </div>
 

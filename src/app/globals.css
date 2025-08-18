@@ -6,11 +6,117 @@
 
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Custom Mozilla Text Alternative Font Classes */
+.mozilla-text {
+  font-family: var(--font-mozilla-text), "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+.mozilla-text-light {
+  font-family: var(--font-mozilla-text), "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.mozilla-text-regular {
+  font-family: var(--font-mozilla-text), "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.mozilla-text-medium {
+  font-family: var(--font-mozilla-text), "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.mozilla-text-semibold {
+  font-family: var(--font-mozilla-text), "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+}
+
+.mozilla-text-bold {
+  font-family: var(--font-mozilla-text), "Inter", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+
+/* 3D Loading Animations */
+@keyframes spinScale {
+
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  25% {
+    transform: rotate(90deg) scale(1.1);
+  }
+
+  50% {
+    transform: rotate(180deg) scale(1);
+  }
+
+  75% {
+    transform: rotate(270deg) scale(1.1);
+  }
+}
+
+@keyframes pulse3D {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.loading-spin-scale {
+  animation: spinScale 2s ease-in-out infinite;
+}
+
+.loading-pulse-3d {
+  animation: pulse3D 2s ease-in-out infinite;
+}
+
+.loading-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Performance optimizations for 3D content */
+.three-js-container {
+  will-change: transform;
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Smooth transitions for 3D loading states */
+.model-transition {
+  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +128,20 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-mozilla-text), "Inter", sans-serif;
+}
+
+/* Utility classes for quick font application */
+.font-mozilla {
+  font-family: var(--font-mozilla-text), "Inter", sans-serif;
+}
+
+/* Hide scrollbar for webkit browsers */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }

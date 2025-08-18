@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronRight, Settings, Wrench, Cog, Box } from 'lucide-react';
+import Image from 'next/image';
+
 
 const Manufacturing = () => {
   const [activeProduct, setActiveProduct] = useState(0);
@@ -10,9 +12,9 @@ const Manufacturing = () => {
       name: "Custom Brackets",
       icon: <Settings className="w-5 h-5" />,
       images: [
-        "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=300&h=200&fit=crop&crop=center",
-        "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=300&h=200&fit=crop&crop=center",
-        "https://images.unsplash.com/photo-1581092162384-8987c1d64718?w=300&h=200&fit=crop&crop=center"
+        "/manufracture/b1.avif",
+        "/manufracture/b2.webp",
+        "/manufracture/b3.webp"
       ]
     },
     {
@@ -20,9 +22,9 @@ const Manufacturing = () => {
       name: "Steel Adapters",
       icon: <Wrench className="w-5 h-5" />,
       images: [
-        "https://images.unsplash.com/photo-1581092336130-c4b71b3e4d69?w=300&h=200&fit=crop&crop=center",
-        "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=300&h=200&fit=crop&crop=center",
-        "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=300&h=200&fit=crop&crop=center"
+        "/manufracture/s1.jpg",
+        "/manufracture/s2.webp",
+        "/manufracture/s3.jpg"
       ]
     },
     {
@@ -30,9 +32,9 @@ const Manufacturing = () => {
       name: "Motor Mounts",
       icon: <Cog className="w-5 h-5" />,
       images: [
-        "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=300&h=200&fit=crop&crop=center",
-        "https://images.unsplash.com/photo-1581092336130-c4b71b3e4d69?w=300&h=200&fit=crop&crop=center",
-        "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=300&h=200&fit=crop&crop=center"
+        "/manufracture/m1.jpg",
+        "/manufracture/m2.jpg",
+        "/manufracture/m3.jpg"
       ]
     },
     {
@@ -40,19 +42,89 @@ const Manufacturing = () => {
       name: "Enclosures",
       icon: <Box className="w-5 h-5" />,
       images: [
-        "https://images.unsplash.com/photo-1581092162384-8987c1d64718?w=300&h=200&fit=crop&crop=center",
-        "https://images.unsplash.com/photo-1581092160607-ee22621dd758?w=300&h=200&fit=crop&crop=center",
-        "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=300&h=200&fit=crop&crop=center"
+        "/manufracture/e1.jpg",
+        "/manufracture/e2.jpg",
+        "/manufracture/e3.jpg"
       ]
     }
   ];
 
   return (
     <div className="min-h-screen bg-white">
+      <div className="container mx-auto px-4 md:px-6 py-8 md:py-12">
 
+        {/* Mobile Layout */}
+        <div className="block md:hidden">
+          {/* Mobile Header */}
+          <div className="mb-6">
+            <span className="inline-block bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-medium mb-4">
+              ✓ About
+            </span>
+            <h1 className="text-2xl font-bold leading-tight mb-4 text-gray-900">
+              Revolutionizing Manufacturing with Speed and
+              <span className="italic text-blue-600"> Precision</span>
+            </h1>
+          </div>
 
-      <div className="container mx-auto px-6 py-12">
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
+          {/* Mobile Product Cards */}
+          <div className="space-y-4">
+            {products.map((product, index) => (
+              <div
+                key={product.id}
+                className={`bg-white rounded-xl border-2 transition-all duration-300 ${activeProduct === index
+                  ? 'border-blue-200 shadow-lg'
+                  : 'border-gray-100 shadow-sm'
+                  }`}
+                onClick={() => setActiveProduct(index)}
+              >
+                {/* Product Header */}
+                <div className="flex items-center space-x-3 p-4 border-b border-gray-100">
+                  <div className="text-xs text-gray-500 font-mono">
+                    0{index + 1}
+                  </div>
+                  <div className={`transition-colors duration-300 ${activeProduct === index ? 'text-blue-600' : 'text-gray-500'
+                    }`}>
+                    {product.icon}
+                  </div>
+                  <span className={`font-medium text-sm transition-colors duration-300 ${activeProduct === index ? 'text-gray-900' : 'text-gray-600'
+                    }`}>
+                    {product.name}
+                  </span>
+                  <ChevronRight className={`w-4 h-4 ml-auto transition-all duration-300 ${activeProduct === index
+                    ? 'text-blue-600 transform rotate-90'
+                    : 'text-gray-400'
+                    }`} />
+                </div>
+
+                {/* Product Images - Show only when active */}
+                {activeProduct === index && (
+                  <div className="p-4">
+                    <div className="grid grid-cols-1 gap-3">
+                      {product.images.map((image, imgIndex) => (
+                        <div
+                          key={imgIndex}
+                          className="relative overflow-hidden rounded-lg shadow-md"
+                        >
+                          <Image
+                            width={300}
+                            height={200}
+                            src={image}
+                            alt={`${product.name} ${imgIndex + 1}`}
+                            className="w-full h-32 object-cover"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Desktop Layout */}
+        <div className="hidden md:grid lg:grid-cols-2 gap-16 items-center">
           {/* Left Content */}
           <div className="text-gray-900">
             <div className="mb-8">
@@ -96,14 +168,10 @@ const Manufacturing = () => {
                 </div>
               ))}
             </div>
-
-
-
           </div>
 
           {/* Right Content - Images */}
           <div className="relative">
-
             {/* Product Images */}
             <div className="grid grid-cols-2 gap-6 mt-32">
               {products[activeProduct].images.map((image, index) => (
@@ -118,7 +186,9 @@ const Manufacturing = () => {
                     animationDelay: `${index * 150}ms`,
                   }}
                 >
-                  <img
+                  <Image
+                    width={300}
+                    height={200}
                     src={image}
                     alt={`${products[activeProduct].name} ${index + 1}`}
                     className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
@@ -127,8 +197,6 @@ const Manufacturing = () => {
                 </div>
               ))}
             </div>
-
-
           </div>
         </div>
       </div>

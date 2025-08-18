@@ -76,54 +76,118 @@ function Model() {
 // Main Hero Section
 function Hero() {
   return (
-    <section className="min-h-screen flex items-center bg-gradient-to-r from-gray-50 via-white to-gray-100">
-      <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center w-full">
+    <section className="min-h-screen bg-gradient-to-r from-gray-50 via-white to-gray-100">
 
-        {/* Left Content - hidden on mobile */}
-        <div className="hidden md:flex flex-col space-y-6 text-left">
-          <TypingText />
-
-          <p className="text-gray-600 text-lg md:text-xl">
-            High precision CNC parts with fastest delivery in the industry. <br />
-            Trusted by <strong>500+ manufacturers</strong> worldwide.
-          </p>
-
-          <div className="flex gap-4">
-            <button className="px-6 py-3 rounded-lg bg-blue-600 text-white font-semibold shadow hover:bg-blue-700">
-              Get a Quote
-            </button>
-            <button className="px-6 py-3 rounded-lg border border-gray-400 text-gray-700 font-semibold shadow hover:bg-gray-100">
-              Learn More
-            </button>
+      {/* Mobile Layout - Optimized for better height utilization */}
+      <div className="block md:hidden min-h-screen">
+        <div className="min-h-screen flex flex-col">
+          {/* Mobile 3D Model Section - Top Half */}
+          <div className="h-[45vh] w-full relative flex items-center justify-center">
+            <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
+              <ambientLight intensity={0.8} />
+              <directionalLight position={[3, 3, 3]} intensity={1} />
+              <Suspense fallback={null}>
+                <Model />
+              </Suspense>
+            </Canvas>
           </div>
 
-          <div className="flex gap-6 text-gray-700 mt-6">
-            <div>
-              <p className="text-2xl font-bold">500+</p>
-              <p className="text-sm">Clients</p>
+          {/* Mobile Content Section - Bottom Half */}
+          <div className="h-[55vh] px-4 py-6 flex flex-col justify-between">
+            {/* Main Content */}
+            <div className="flex-1 flex flex-col justify-center items-center text-center space-y-5">
+              <div className="space-y-3">
+                <h1 className="text-2xl font-bold leading-tight px-2">
+                  <span className="bg-gradient-to-r from-blue-600 via-purple-600 to-orange-500 bg-clip-text text-transparent">
+                    Precision CNC Parts Shipped Fast
+                  </span>
+                </h1>
+
+                <p className="text-gray-600 text-sm max-w-xs leading-relaxed mx-auto">
+                  High precision CNC parts with fastest delivery.
+                  Trusted by <strong>500+ manufacturers</strong> worldwide.
+                </p>
+              </div>
+
+              <div className="flex flex-col gap-3 w-full max-w-xs">
+                <button className="w-full px-5 py-3 rounded-lg bg-blue-600 text-white font-semibold shadow-lg hover:bg-blue-700 text-sm">
+                  Get a Quote
+                </button>
+                <button className="w-full px-5 py-3 rounded-lg border border-gray-400 text-gray-700 font-semibold shadow hover:bg-gray-100 text-sm">
+                  Learn More
+                </button>
+              </div>
             </div>
-            <div>
-              <p className="text-2xl font-bold">10k+</p>
-              <p className="text-sm">Parts Delivered</p>
-            </div>
-            <div>
-              <p className="text-2xl font-bold">ISO</p>
-              <p className="text-sm">Certified</p>
+
+            {/* Stats Section at Bottom */}
+            <div className="flex justify-around w-full max-w-sm mx-auto text-center py-4">
+              <div>
+                <p className="text-lg font-bold text-blue-600">500+</p>
+                <p className="text-xs text-gray-600">Clients</p>
+              </div>
+              <div>
+                <p className="text-lg font-bold text-blue-600">10k+</p>
+                <p className="text-xs text-gray-600">Parts</p>
+              </div>
+              <div>
+                <p className="text-lg font-bold text-blue-600">ISO</p>
+                <p className="text-xs text-gray-600">Certified</p>
+              </div>
             </div>
           </div>
         </div>
+      </div>
 
-        {/* Right Side - Model always visible */}
-        <div className="h-80 md:h-[600px] w-full">
-          <Canvas camera={{ position: [0, 0, 7], fov: 60 }}>
-            <ambientLight intensity={0.8} />
-            <directionalLight position={[5, 5, 5]} intensity={1} />
-            <Suspense fallback={null}>
-              <Model />
-            </Suspense>
-          </Canvas>
+      {/* Desktop Layout */}
+      <div className="hidden md:flex items-center min-h-screen">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center w-full">
+
+          {/* Left Content */}
+          <div className="flex flex-col space-y-6 text-left">
+            <TypingText />
+
+            <p className="text-gray-600 text-lg md:text-xl">
+              High precision CNC parts with fastest delivery in the industry. <br />
+              Trusted by <strong>500+ manufacturers</strong> worldwide.
+            </p>
+
+            <div className="flex gap-4">
+              <button className="px-6 py-3 rounded-lg bg-blue-600 text-white font-semibold shadow hover:bg-blue-700">
+                Get a Quote
+              </button>
+              <button className="px-6 py-3 rounded-lg border border-gray-400 text-gray-700 font-semibold shadow hover:bg-gray-100">
+                Learn More
+              </button>
+            </div>
+
+            <div className="flex gap-6 text-gray-700 mt-6">
+              <div>
+                <p className="text-2xl font-bold">500+</p>
+                <p className="text-sm">Clients</p>
+              </div>
+              <div>
+                <p className="text-2xl font-bold">10k+</p>
+                <p className="text-sm">Parts Delivered</p>
+              </div>
+              <div>
+                <p className="text-2xl font-bold">ISO</p>
+                <p className="text-sm">Certified</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Side - Model */}
+          <div className="h-[600px] w-full">
+            <Canvas camera={{ position: [0, 0, 7], fov: 60 }}>
+              <ambientLight intensity={0.8} />
+              <directionalLight position={[5, 5, 5]} intensity={1} />
+              <Suspense fallback={null}>
+                <Model />
+              </Suspense>
+            </Canvas>
+          </div>
+
         </div>
-
       </div>
     </section>
   )
