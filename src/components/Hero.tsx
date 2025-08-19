@@ -2,8 +2,33 @@
 
 import React, { useRef, useEffect, useState, Suspense } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { useGLTF } from '@react-three/drei'
+import { useGLTF, Html, useProgress, Environment } from '@react-three/drei'
 import * as THREE from 'three'
+
+// Simple Loader Component (outside Canvas)
+function SimpleLoader() {
+  return (
+    <div className="h-full w-full flex items-center justify-center">
+      <div className="flex flex-col items-center justify-center space-y-3">
+        <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+        <p className="text-gray-700 font-semibold">Loading 3D Model...</p>
+      </div>
+    </div>
+  )
+}
+
+// Progress Loader Component (inside Canvas)
+function ProgressLoader() {
+  const { progress } = useProgress()
+  return (
+    <Html center>
+      <div className="flex flex-col items-center justify-center space-y-3">
+        <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+        <p className="text-gray-700 font-semibold">{progress.toFixed(0)}%</p>
+      </div>
+    </Html>
+  )
+}
 
 // Typing Animation Component
 function TypingText() {
@@ -38,7 +63,7 @@ function TypingText() {
 // 3D Model Component
 function Model() {
   const modelRef = useRef<THREE.Group>(null!)
-  const { scene } = useGLTF('/model/landing_page_motor.glb')
+  const { scene } = useGLTF('/model/landing_page_motor-compressed.glb')
 
   useFrame((_, delta) => {
     if (modelRef.current) {
@@ -68,7 +93,7 @@ function Model() {
 
   return (
     <group ref={modelRef}>
-      <primitive object={scene} scale={1.5} /> {/* Larger scale */}
+      <primitive object={scene} scale={1.5} />
     </group>
   )
 }
@@ -78,23 +103,25 @@ function Hero() {
   return (
     <section className="min-h-screen bg-gradient-to-r from-gray-50 via-white to-gray-100">
 
-      {/* Mobile Layout - Optimized for better height utilization */}
+      {/* Mobile Layout */}
       <div className="block md:hidden min-h-screen">
         <div className="min-h-screen flex flex-col">
-          {/* Mobile 3D Model Section - Top Half */}
+          {/* Mobile 3D Model Section */}
           <div className="h-[45vh] w-full relative flex items-center justify-center">
-            <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
-              <ambientLight intensity={0.8} />
-              <directionalLight position={[3, 3, 3]} intensity={1} />
-              <Suspense fallback={null}>
-                <Model />
-              </Suspense>
-            </Canvas>
+            <Suspense fallback={<SimpleLoader />}>
+              <Canvas camera={{ position: [0, 0, 5], fov: 75 }}>
+                <ambientLight intensity={0.3} />
+                <directionalLight position={[3, 3, 3]} intensity={0.8} />
+                <Environment files="/textures/forest.exr" />
+                <Suspense fallback={<ProgressLoader />}>
+                  <Model />
+                </Suspense>
+              </Canvas>
+            </Suspense>
           </div>
 
-          {/* Mobile Content Section - Bottom Half */}
+          {/* Mobile Content Section */}
           <div className="h-[55vh] px-4 py-6 flex flex-col justify-between">
-            {/* Main Content */}
             <div className="flex-1 flex flex-col justify-center items-center text-center space-y-5">
               <div className="space-y-3">
                 <h1 className="text-2xl font-bold leading-tight px-2">
@@ -119,7 +146,6 @@ function Hero() {
               </div>
             </div>
 
-            {/* Stats Section at Bottom */}
             <div className="flex justify-around w-full max-w-sm mx-auto text-center py-4">
               <div>
                 <p className="text-lg font-bold text-blue-600">500+</p>
@@ -145,7 +171,6 @@ function Hero() {
           {/* Left Content */}
           <div className="flex flex-col space-y-6 text-left">
             <TypingText />
-
             <p className="text-gray-600 text-lg md:text-xl">
               High precision CNC parts with fastest delivery in the industry. <br />
               Trusted by <strong>500+ manufacturers</strong> worldwide.
@@ -178,19 +203,20 @@ function Hero() {
 
           {/* Right Side - Model */}
           <div className="h-[600px] w-full">
-            <Canvas camera={{ position: [0, 0, 7], fov: 60 }}>
-              <ambientLight intensity={0.8} />
-              <directionalLight position={[5, 5, 5]} intensity={1} />
-              <Suspense fallback={null}>
-                <Model />
-              </Suspense>
-            </Canvas>
+            <Suspense fallback={<SimpleLoader />}>
+              <Canvas camera={{ position: [0, 0, 7], fov: 60 }}>
+                <ambientLight intensity={0.3} />
+                <directionalLight position={[5, 5, 5]} intensity={0.8} />
+                <Environment files="/textures/forest.exr" />
+                <Suspense fallback={<ProgressLoader />}>
+                  <Model />
+                </Suspense>
+              </Canvas>
+            </Suspense>
           </div>
-
         </div>
       </div>
-    </section>
+    </section >
   )
 }
-
 export default Hero

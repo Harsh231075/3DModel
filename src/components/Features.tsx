@@ -30,13 +30,13 @@ const features = [
     id: 3,
     icon: Shield,
     title: "Quality Control",
-    description: "ISO 9001 certified processes ensure every part meets strict quality."
+    description: "ISO 9001 certified processes ensure every part meets strict."
   },
   {
     id: 4,
     icon: Headphones,
     title: "24/7 Support",
-    description: "Round-the-clock customer support to assist with your manufacturing needs."
+    description: "Round-the-clock customer support to assist with your manufacturing."
   },
   {
     id: 5,
@@ -60,7 +60,7 @@ const features = [
     id: 8,
     icon: CheckCircle,
     title: "100% Satisfaction",
-    description: "Money-back guarantee if you're not completely satisfied with your parts."
+    description: "Money-back guarantee if you're not completely satisfied with your."
   }
 ]
 
